@@ -1,3 +1,11 @@
 .DS_Store
-**/.DS_Store
 .idea/
+.vscode/
+.claude/settings.local.json
+.playwright-mcp/
+
+# balíček pro FTP (vzniká skriptem tools/pripravit-k-nahrani.sh)
+k-nahrani/
+
+# velký zdrojový soubor loga (Affinity), zůstává jen v počítači
+docs/zdroje/logo/Kucharova_logo_template.af

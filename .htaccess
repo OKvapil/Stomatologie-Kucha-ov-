@@ -1,0 +1,63 @@
+# stomatologiekucharova.cz – nastavení pro webhosting WEDOS (Apache)
+# WEDOS povoluje u Options jen volbu Indexes. Nepoužívat SetEnv, SetHandler, AddHandler,
+# php_value ani php_flag, web by spadl na chybu 500.
+
+AddDefaultCharset UTF-8
+Options -Indexes
+
+# Vlastní stránka „nenalezeno“
+ErrorDocument 404 /404.html
+
+# Na web nepatří: pracovní dokumenty a skryté složky (pojistka, kdyby se nahrály omylem)
+RedirectMatch 404 ^/(docs|tools|k-nahrani|\.git|\.claude|\.idea)(/|$)
+RedirectMatch 404 \.md$
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Vždy HTTPS (certifikát musí být zapnutý DŘÍV, než se tento soubor nahraje)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} ^(www\.)?stomatologiekucharova\.cz$ [NC]
+  RewriteRule ^ https://stomatologiekucharova.cz%{REQUEST_URI} [L,R=301]
+  # www → bez www
+  RewriteCond %{HTTP_HOST} ^www\.stomatologiekucharova\.cz$ [NC]
+  RewriteRule ^ https://stomatologiekucharova.cz%{REQUEST_URI} [L,R=301]
+  # /index.html → /
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://stomatologiekucharova.cz/ [L,R=301]
+</IfModule>
+
+# Typy souborů
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+AddType image/svg+xml .svg
+
+# Komprese textových souborů
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/manifest+json application/xml image/svg+xml
+</IfModule>
+
+# Ukládání do mezipaměti prohlížeče
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType application/manifest+json "access plus 1 week"
+</IfModule>
+
+# Bezpečnost
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

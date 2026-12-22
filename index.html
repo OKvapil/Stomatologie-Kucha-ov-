@@ -3,27 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Stomatologie Kuchařová — zubní ordinace, Tovární 9, Znojmo. Středa–Pátek 8:00–12:00. Tel: 739 098 228." />
-  <title>Stomatologie Kuchařová — Znojmo</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/png" href="fotky/loga/Mini_logo.png" />
+  <title>Zubní ordinace Znojmo | Stomatologie Kuchařová</title>
+  <meta name="description" content="Zubní ordinace ve Znojmě, Tovární 9. Prevence, výplně, kořenové kanálky, protetika, bělení i dětská stomatologie. St–Pá 8:00–12:00, tel. 739 098 228." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#F7F2EB" />
+  <link rel="canonical" href="https://stomatologiekucharova.cz/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:site_name" content="Stomatologie Kuchařová" />
+  <meta property="og:url" content="https://stomatologiekucharova.cz/" />
+  <meta property="og:title" content="Stomatologie Kuchařová | Zubní ordinace Znojmo" />
+  <meta property="og:description" content="Zubní ordinace ve Znojmě, Tovární 9. Středa–pátek 8:00–12:00, tel. 739 098 228." />
+  <meta property="og:image" content="https://stomatologiekucharova.cz/assets/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Stomatologie Kuchařová, zubní ordinace Znojmo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="assets/icons/site.webmanifest" />
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/dm-sans-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Po každé změně style.css nebo script.js zvýšit číslo ?v= ve všech HTML (prohlížeče si soubory pamatují rok) -->
+  <link rel="stylesheet" href="assets/leaflet/leaflet.css?v=1.9.4" />
+  <link rel="stylesheet" href="assets/css/style.css?v=1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Dentist",
     "name": "Stomatologie Kuchařová",
-    "url": "https://stomatologiekucharova.cz",
+    "url": "https://stomatologiekucharova.cz/",
     "telephone": "+420739098228",
+    "email": "stomatologkucharova@gmail.com",
+    "legalName": "MDDr. Tereza Kuchařová",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Tovární 9",
       "addressLocality": "Znojmo",
       "postalCode": "669 02",
       "addressCountry": "CZ"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 48.8516864,
+      "longitude": 16.0552431
     },
     "openingHoursSpecification": [
       {
@@ -33,8 +57,9 @@
         "closes": "12:00"
       }
     ],
-    "image": "https://stomatologiekucharova.cz/fotky/loga/Document.png",
-    "description": "Zubní ordinace v Znojmě. Přijímáme pacienty Středa–Pátek 8:00–12:00."
+    "image": "https://stomatologiekucharova.cz/assets/img/og-image.jpg",
+    "logo": "https://stomatologiekucharova.cz/assets/img/logo.png",
+    "description": "Zubní ordinace ve Znojmě. Ordinační doba středa–pátek 8:00–12:00."
   }
   </script>
 </head>
@@ -48,8 +73,10 @@
       <h1 class="visually-hidden">Stomatologie Kuchařová — zubní ordinace Znojmo</h1>
       <img
         class="hero__logo"
-        src="fotky/loga/Document.png"
+        src="assets/img/logo.webp"
+        width="859" height="826"
         alt="Stomatologie Kuchařová"
+        fetchpriority="high"
       />
     </div>
 
@@ -71,6 +98,8 @@
       </svg>
     </a>
   </header>
+
+  <main>
 
   <!-- ============ SLUŽBY ============ -->
   <section class="services">
@@ -113,31 +142,31 @@
     <div class="insurances__viewport">
       <div class="insurances__track">
         <div class="insurances__item">
-          <img class="insurances__logo" src="fotky/pojistovny/vzp.png" alt="VZP" />
+          <img class="insurances__logo" src="assets/img/pojistovny/vzp.png" alt="VZP" />
           <span class="insurances__abbr">VZP</span>
         </div>
         <div class="insurances__item">
-          <img class="insurances__logo" src="fotky/pojistovny/vozp.svg" alt="VoZP" />
+          <img class="insurances__logo" src="assets/img/pojistovny/vozp.svg" alt="VoZP" />
           <span class="insurances__abbr">VoZP</span>
         </div>
         <div class="insurances__item">
-          <img class="insurances__logo" src="fotky/pojistovny/cpzp.svg" alt="ČPZP" />
+          <img class="insurances__logo" src="assets/img/pojistovny/cpzp.svg" alt="ČPZP" />
           <span class="insurances__abbr">ČPZP</span>
         </div>
         <div class="insurances__item">
-          <img class="insurances__logo" src="fotky/pojistovny/ozp.svg" alt="OZP" />
+          <img class="insurances__logo" src="assets/img/pojistovny/ozp.svg" alt="OZP" />
           <span class="insurances__abbr">OZP</span>
         </div>
         <div class="insurances__item">
-          <img class="insurances__logo" src="fotky/pojistovny/zpmvcr.svg" alt="ZP MV ČR" />
+          <img class="insurances__logo" src="assets/img/pojistovny/zpmvcr.svg" alt="ZP MV ČR" />
           <span class="insurances__abbr">ZP MV ČR</span>
         </div>
         <div class="insurances__item">
-          <img class="insurances__logo" src="fotky/pojistovny/rbp.svg" alt="RBP" />
+          <img class="insurances__logo" src="assets/img/pojistovny/rbp.svg" alt="RBP" />
           <span class="insurances__abbr">RBP</span>
         </div>
         <div class="insurances__item">
-          <img class="insurances__logo" src="fotky/pojistovny/zps.svg" alt="ZPŠ" />
+          <img class="insurances__logo" src="assets/img/pojistovny/zps.svg" alt="ZPŠ" />
           <span class="insurances__abbr">ZPŠ</span>
         </div>
       </div>
@@ -303,7 +332,7 @@
               <span class="pricing__price">Hradí ZP</span>
             </li>
             <li class="pricing__row">
-              <span class="pricing__name">Peventivní prohlídka</span>
+              <span class="pricing__name">Preventivní prohlídka</span>
               <span class="pricing__price">Hradí ZP</span>
             </li>
             <li class="pricing__row">
@@ -333,7 +362,7 @@
           <ul class="pricing__list">
             <li class="pricing__row">
               <span class="pricing__name">Fotokompozitní výplň</span>
-              <span class="pricing__price">1 500 - 3000 Kč</span>
+              <span class="pricing__price">1 500 – 3 000 Kč</span>
             </li>
             <li class="pricing__row">
               <span class="pricing__name">Zprůchodnění kořenových kanálků</span>
@@ -369,14 +398,55 @@
     </div>
   </section>
 
+  <!-- ============ DOTACE MĚSTA ZNOJMA ============ -->
+  <section class="grant" aria-label="Dotace města Znojma">
+    <div class="grant__inner">
+      <img class="grant__logo" src="assets/img/znojmo-logo.svg" width="754" height="298" alt="Logo města Znojma" loading="lazy" />
+      <p class="grant__text">Zubní ordinace byla spolufinancována z prostředků dotačního programu: Podpora vzniku ordinací zubních lékařů a ambulantní péče lékařů specialistů v roce 2026 města Znojma.</p>
+    </div>
+  </section>
+
+  </main>
+
   </div><!-- /.stage -->
 
   <footer class="footer">
-    <strong>Stomatologie Kuchařová</strong> &nbsp;·&nbsp; Tovární 9, Znojmo
+    <div class="footer__inner">
+      <div class="footer__cols">
+
+        <div class="footer__col">
+          <h2 class="footer__title">Ordinace</h2>
+          <p><strong>Stomatologie Kuchařová</strong></p>
+          <p>Tovární 9, 669 02 Znojmo</p>
+          <p>Středa – Pátek 8:00 – 12:00</p>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__title">Kontakt</h2>
+          <p><a href="tel:+420739098228">+420 739 098 228</a></p>
+          <p><a href="mailto:stomatologkucharova@gmail.com">stomatologkucharova@gmail.com</a></p>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__title">Provozovatel</h2>
+          <p><strong>MDDr. Tereza Kuchařová</strong></p>
+          <p>Sídlo: Stamicova 286/5, 623 00 Brno</p>
+          <p>IČO: 23940298</p>
+          <p>Zapsána v Národním registru poskytovatelů zdravotních služeb</p>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Stomatologie Kuchařová</p>
+        <p><a href="osobni-udaje.html">Informace o zpracování osobních údajů</a></p>
+        <p>Web vytvořil <a href="https://okvapil.cz" target="_blank" rel="noopener">Ondřej Kvapil</a></p>
+      </div>
+    </div>
   </footer>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="script.js"></script>
+  <script src="assets/leaflet/leaflet.js?v=1.9.4"></script>
+  <script src="assets/js/script.js?v=1"></script>
 
 </body>
 </html>

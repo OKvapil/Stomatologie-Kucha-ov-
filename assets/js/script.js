@@ -6,14 +6,14 @@
   var origItems = Array.from(track.children);
 
   function setup() {
-    // measure exact pixel width of one full set (item width + its right margin)
+    /* measure exact pixel width of one full set (item width + its right margin) */
     var setWidth = 0;
     origItems.forEach(function (el) {
       var s = getComputedStyle(el);
       setWidth += el.getBoundingClientRect().width + parseFloat(s.marginRight);
     });
 
-    // clone enough times so total track > 3× viewport — no gap ever visible
+    /* clone enough times so total track > 3× viewport — no gap ever visible */
     var copies = Math.ceil((window.innerWidth * 3) / setWidth) + 1;
     for (var i = 0; i < copies; i++) {
       origItems.forEach(function (item) {
@@ -23,7 +23,7 @@
       });
     }
 
-    // inject keyframes using exact pixel distance (one set width)
+    /* inject keyframes using exact pixel distance (one set width) */
     var styleEl = document.createElement('style');
     styleEl.textContent =
       '@keyframes marquee-scroll{' +
@@ -32,11 +32,11 @@
       '}';
     document.head.appendChild(styleEl);
 
-    // start animation — speed: ~80px/s feels natural
+    /* start animation — speed: ~80px/s feels natural */
     track.style.animation = 'marquee-scroll ' + Math.round(setWidth / 64) + 's linear infinite';
   }
 
-  // wait for all logo images to finish loading so getBoundingClientRect is correct
+  /* wait for all logo images to finish loading so getBoundingClientRect is correct */
   var imgs = Array.from(track.querySelectorAll('img'));
   var pending = imgs.filter(function (img) { return !img.complete; });
   if (pending.length === 0) {
@@ -72,20 +72,13 @@
     '<strong style="color:#213858;font-size:15px">Stomatologie Kuchařová</strong>' +
     '<br><span style="color:#6E7783;font-size:13px">Tovární 9, Znojmo</span>';
 
-  /* Geocode address via Nominatim, fall back to Znojmo centre */
-  fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' +
-        encodeURIComponent('Tovární 9, Znojmo, Česká republika'))
-    .then(function (r) { return r.json(); })
-    .then(function (data) {
-      var lat = data.length ? parseFloat(data[0].lat) : 48.8552;
-      var lon = data.length ? parseFloat(data[0].lon) : 16.0490;
-      map.setView([lat, lon], 16);
-      L.marker([lat, lon], { icon: pinIcon })
-        .addTo(map)
-        .bindPopup(popupHtml)
-        .openPopup();
-    })
-    .catch(function () { map.setView([48.8552, 16.0490], 14); });
+  /* poloha ordinace (Tovární 882/9, Znojmo); při stěhování změnit i "geo" v index.html */
+  const position = [48.8516864, 16.0552431];
+  map.setView(position, 16);
+  L.marker(position, { icon: pinIcon, title: 'Stomatologie Kuchařová', alt: 'Stomatologie Kuchařová' })
+    .addTo(map)
+    .bindPopup(popupHtml)
+    .openPopup();
 
   /* enable scroll-wheel zoom only while mouse is over map */
   document.getElementById('mapa').addEventListener('mouseenter', function () {

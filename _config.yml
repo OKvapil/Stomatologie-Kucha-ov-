@@ -1,0 +1,2 @@
+# Jen pro GitHub Pages: co se nemá zveřejnit. Po přesunu na WEDOS lze smazat i s CNAME.
+exclude: [docs, tools, k-nahrani, CLAUDE.md, README.md]
